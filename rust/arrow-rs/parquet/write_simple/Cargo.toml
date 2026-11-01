@@ -1,0 +1,18 @@
+[package]
+name = "write_simple"
+version = "0.1.0"
+edition = "2024"
+default-run = "writer"
+
+[dependencies]
+arrow-array = "60"
+arrow-schema = "60"
+parquet = "60"
+
+[[bin]]
+name = "writer"
+path = "src/writer.rs"
+
+[[bin]]
+name = "reader"
+path = "src/reader.rs"
