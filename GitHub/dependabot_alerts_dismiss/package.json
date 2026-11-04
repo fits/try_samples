@@ -1,0 +1,10 @@
+{
+  "name": "dependabot_alerts_dismiss",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "dependencies": {
+    "octokit": "^5.0.5"
+  }
+}
