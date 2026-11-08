@@ -1,0 +1,51 @@
+name: alert-dismiss
+
+on:
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+      - name: Dependabot alerts auto dismissed
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            const { owner, repo } = context.repo
+
+            const manifests = [
+              'example1/uv.lock',
+              'example2/package-lock.json',
+            ]
+
+            const alerts = await github.paginate(
+              github.rest.dependabot.listAlertsForRepo,
+              {
+                owner,
+                repo,
+                state: 'open',
+                manifest: manifests.join(','),
+                per_page: 100,
+              }
+            )
+
+            for (const al of alerts) {
+              const res = await github.rest.dependabot.updateAlert({
+                owner,
+                repo,
+                alert_number: al.number,
+                state: 'dismissed',
+                dismissed_reason: 'not_used',
+                dismissed_comment: 'updated by workflow',
+              })
+
+              console.log(`updated: alert_number=${res.data.number}, state=${res.data.state}`)
+            }
