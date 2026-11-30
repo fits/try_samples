@@ -1,0 +1,9 @@
+{
+  "name": "lifecycle_rule",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1181.0"
+  }
+}
